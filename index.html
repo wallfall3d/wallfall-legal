@@ -1,38 +1,400 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wallfall</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Wallfall 3D — 3D-головоломка для iPhone и iPad</title>
+  <meta name="description" content="Wallfall 3D — 3D-головоломка для iPhone и iPad: ведите фигуры по кольцу, вращайте в 3D и стирайте стену кольцо за кольцом. Бесплатно, офлайн, без рекламы. A 3D falling-block puzzle around a circular well." />
+  <meta name="theme-color" content="#141720" />
+  <link rel="canonical" href="https://wallfall3d.github.io/wallfall-legal/" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Wallfall 3D" />
+  <meta property="og:title" content="Wallfall 3D — 3D-головоломка для iPhone и iPad" />
+  <meta property="og:description" content="Ведите фигуры по кольцу, вращайте в 3D и стирайте стену кольцо за кольцом. Бесплатно, офлайн, без рекламы." />
+  <meta property="og:url" content="https://wallfall3d.github.io/wallfall-legal/" />
+  <meta property="og:image" content="https://wallfall3d.github.io/wallfall-legal/assets/icon-512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Wallfall 3D — 3D-головоломка для iPhone и iPad" />
+  <meta name="twitter:description" content="Ведите фигуры по кольцу, вращайте в 3D и стирайте стену кольцо за кольцом. Бесплатно, офлайн, без рекламы." />
+  <meta name="twitter:image" content="https://wallfall3d.github.io/wallfall-legal/assets/icon-512.png" />
   <style>
-    body {
-      margin: 0 auto; max-width: 720px; padding: 32px 20px;
-      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #1c1f26; background: #f6f7f9;
+    :root {
+      --bg: #3a4152;
+      --panel-bg: rgba(30, 34, 46, 0.72);
+      --panel-border: rgba(120, 130, 150, 0.28);
+      --overlay-bg: rgba(20, 23, 32, 0.72);
+      --overlay-ink: #e8ecf4;
+      --overlay-small: #9aa4b8;
+      --button-bg: #cfd6e2;
+      --button-ink: #262b38;
+      --star: #f4d757;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: 2px; }
-    .muted { color: #6b7280; font-size: 14px; }
-    ul { padding-left: 20px; }
-    a { color: #0b64d8; }
+
+    * { box-sizing: border-box; }
+
+    html { background: #10131c; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--mono);
+      color: var(--overlay-ink);
+      background: radial-gradient(circle at 50% 20%, rgba(58, 65, 82, 0.9), rgba(12, 15, 22, 0.98) 70%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      flex: 1;
+      width: min(100%, 1060px);
+      margin: 0 auto;
+      padding: 28px 20px 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      align-items: center;
+      gap: 36px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .topbar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      line-height: 1.3;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--overlay-small);
+    }
+
+    .lang {
+      appearance: none;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--overlay-ink);
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 36px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: transform 100ms ease, filter 100ms ease;
+    }
+
+    .lang:hover { filter: brightness(1.08); }
+    .lang:active { transform: scale(0.97); }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 7vw, 72px);
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: clamp(4px, 1.4vw, 10px);
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      display: inline-block;
+      font-size: 0.48em;
+      letter-spacing: 0.2em;
+      color: var(--star);
+      vertical-align: 0.28em;
+      margin-left: 0.2em;
+    }
+
+    .lead {
+      margin: 22px 0 0;
+      max-width: 460px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--overlay-ink);
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+      padding: 16px 28px;
+      min-height: 52px;
+      border-radius: 999px;
+      background: var(--button-bg);
+      color: var(--button-ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 100ms ease, filter 100ms ease;
+    }
+
+    .cta:hover { filter: brightness(1.06); }
+    .cta:active { transform: scale(0.985); }
+
+    .cta svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+
+    .meta {
+      margin: 14px 0 0;
+      font-size: 12px;
+      line-height: 1.4;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--overlay-small);
+    }
+
+    .media {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .phone {
+      width: min(52vw, 204px);
+      padding: 8px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(62, 69, 90, 0.96), rgba(28, 32, 44, 0.96));
+      border: 1px solid rgba(160, 172, 198, 0.24);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .phone video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 720 / 1560;
+      object-fit: cover;
+      border-radius: 15px;
+      background: #0c0f16;
+      cursor: pointer;
+    }
+
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: min(82vw, 340px);
+    }
+
+    .shot {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--panel-border);
+      background: var(--panel-bg);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 660 / 1430;
+      object-fit: cover;
+    }
+
+    footer {
+      width: min(100%, 1060px);
+      margin: 0 auto;
+      padding: 14px 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 20px;
+      font-size: 12px;
+      line-height: 1.4;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--overlay-small);
+    }
+
+    footer a {
+      text-decoration: none;
+      border-bottom: 1px solid rgba(154, 164, 184, 0.35);
+      padding-bottom: 1px;
+    }
+
+    footer a:hover { color: var(--overlay-ink); }
+
+    @media (max-width: 760px) {
+      .page {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 20px;
+        text-align: left;
+      }
+
+      .hero { align-items: flex-start; }
+      .topbar { margin-bottom: 22px; }
+      .lead { margin-top: 18px; }
+      .cta { margin-top: 22px; width: 100%; padding-left: 18px; padding-right: 18px; }
+      .phone { width: min(56vw, 200px); }
+      .shots { width: min(100%, 360px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <h1>WALLFALL</h1>
-  <p class="muted">Clear the wall, ring by ring.</p>
+  <main class="page">
+    <section class="hero">
+      <div class="topbar">
+        <span class="kicker" data-i18n="kicker">3D-ГОЛОВОЛОМКА · IPHONE И IPAD</span>
+        <button class="lang" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
+      </div>
+      <h1>WALLFALL <span>3D</span></h1>
+      <p class="lead" data-i18n="lead">Ведите фигуры по кольцу, вращайте в 3D и стирайте стену кольцо за кольцом. Три бесконечные карты, новая стена и тема каждый раунд.</p>
+      <a class="cta" href="https://apps.apple.com/app/apple-store/id6835599019?pt=123763752&amp;ct=landing&amp;mt=8" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 2.5v8.5" />
+          <path d="M4.5 7.5 8 11l3.5-3.5" />
+          <path d="M2.5 13.5h11" />
+        </svg>
+        <span data-i18n="cta">СКАЧАТЬ В APP STORE</span>
+      </a>
+      <p class="meta" data-i18n="meta">БЕСПЛАТНО · ОФЛАЙН · БЕЗ РЕКЛАМЫ</p>
+    </section>
 
-  <p>
-    Wallfall is a fully offline 3D falling-block puzzle for iPhone and iPad.
-  </p>
+    <section class="media">
+      <div class="phone">
+        <video id="preview" muted autoplay loop playsinline preload="metadata" poster="assets/poster.jpg" aria-label="Wallfall 3D gameplay preview">
+          <source src="assets/landing.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="shots">
+        <figure class="shot"><img id="shot-gameplay" src="assets/shot-gameplay-ru.webp" width="660" height="1430" alt="Wallfall 3D: игровое поле" loading="lazy" /></figure>
+        <figure class="shot"><img src="assets/shot-action.webp" width="660" height="1430" alt="Wallfall 3D: кольцо рассыпается" loading="lazy" /></figure>
+        <figure class="shot"><img id="shot-menu" src="assets/shot-menu-ru.webp" width="660" height="1430" alt="Wallfall 3D: меню с тремя картами" loading="lazy" /></figure>
+      </div>
+    </section>
+  </main>
 
-  <h2>Links</h2>
-  <ul>
-    <li><a href="privacy.html">Privacy Policy</a></li>
-    <li><a href="support.html">Support</a></li>
-  </ul>
-
-  <p>
-    Contact:
+  <footer>
+    <a href="privacy.html" data-i18n="privacy">КОНФИДЕНЦИАЛЬНОСТЬ</a>
+    <a href="support.html" data-i18n="support">ПОДДЕРЖКА</a>
     <a href="mailto:vadim.pashaev@icloud.com">vadim.pashaev@icloud.com</a>
-  </p>
+  </footer>
+
+  <script>
+    (function () {
+      var copy = {
+        ru: {
+          lang: "en",
+          title: "Wallfall 3D — 3D-головоломка для iPhone и iPad",
+          kicker: "3D-ГОЛОВОЛОМКА · IPHONE И IPAD",
+          lead: "Ведите фигуры по кольцу, вращайте в 3D и стирайте стену кольцо за кольцом. Три бесконечные карты, новая стена и тема каждый раунд.",
+          cta: "СКАЧАТЬ В APP STORE",
+          meta: "БЕСПЛАТНО · ОФЛАЙН · БЕЗ РЕКЛАМЫ",
+          privacy: "КОНФИДЕНЦИАЛЬНОСТЬ",
+          support: "ПОДДЕРЖКА",
+          gameplayAlt: "Wallfall 3D: игровое поле",
+          menuAlt: "Wallfall 3D: меню с тремя картами",
+          gameplayShot: "assets/shot-gameplay-ru.webp",
+          menuShot: "assets/shot-menu-ru.webp"
+        },
+        en: {
+          lang: "ru",
+          title: "Wallfall 3D — 3D puzzle for iPhone & iPad",
+          kicker: "3D PUZZLE · IPHONE & IPAD",
+          lead: "Steer shapes around the ring, rotate in 3D, and erase the wall ring by ring. Three endless maps, a new wall and theme every round.",
+          cta: "DOWNLOAD ON THE APP STORE",
+          meta: "FREE · OFFLINE · NO ADS",
+          privacy: "PRIVACY POLICY",
+          support: "SUPPORT",
+          gameplayAlt: "Wallfall 3D gameplay",
+          menuAlt: "Wallfall 3D menu with three maps",
+          gameplayShot: "assets/shot-gameplay-en.webp",
+          menuShot: "assets/shot-menu-en.webp"
+        }
+      };
+
+      var toggle = document.getElementById("lang-toggle");
+      var gameplay = document.getElementById("shot-gameplay");
+      var menu = document.getElementById("shot-menu");
+      var current = "ru";
+
+      function apply(lang) {
+        current = lang;
+        var t = copy[lang];
+        document.documentElement.lang = lang;
+        document.title = t.title;
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].textContent = t[nodes[i].getAttribute("data-i18n")];
+        }
+        toggle.textContent = t.lang.toUpperCase();
+        toggle.setAttribute("aria-label", lang === "ru" ? "Switch to English" : "Переключить на русский");
+        gameplay.src = t.gameplayShot;
+        gameplay.alt = t.gameplayAlt;
+        menu.src = t.menuShot;
+        menu.alt = t.menuAlt;
+        try { localStorage.setItem("wallfall.landing.lang", lang); } catch (e) {}
+      }
+
+      var saved = null;
+      try { saved = localStorage.getItem("wallfall.landing.lang"); } catch (e) {}
+      var initial = saved === "en" || saved === "ru"
+        ? saved
+        : ((navigator.language || "").toLowerCase().indexOf("ru") === 0 ? "ru" : "en");
+      apply(initial);
+
+      toggle.addEventListener("click", function () {
+        apply(current === "ru" ? "en" : "ru");
+      });
+
+      var video = document.getElementById("preview");
+      video.addEventListener("click", function () {
+        if (video.paused) {
+          video.play().catch(function () {});
+        } else {
+          video.pause();
+        }
+      });
+    })();
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Wallfall 3D",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "genre": "Puzzle",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "downloadUrl": "https://apps.apple.com/app/apple-store/id6835599019?pt=123763752&ct=landing&mt=8",
+      "image": "https://wallfall3d.github.io/wallfall-legal/assets/icon-512.png",
+      "description": "Wallfall 3D — 3D falling-block puzzle around a circular well. Steer shapes around the ring and clear the wall ring by ring."
+    }
+  </script>
 </body>
 </html>

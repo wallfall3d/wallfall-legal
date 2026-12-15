@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wallfall3d.github.io/wallfall-legal/sitemap.xml
