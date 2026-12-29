@@ -18,14 +18,14 @@
 </head>
 <body>
   <h1>Wallfall — Privacy Policy</h1>
-  <p class="muted">Last updated: December 24, 2026</p>
+  <p class="muted">Last updated: December 29, 2026</p>
 
   <p>
     Wallfall is a single-player game. This policy explains what data it
     accesses and stores. We do not operate accounts or servers and do not
     collect personal data ourselves. On iPhone and iPad you may optionally use
     Apple's Game Center for leaderboards, and on supported platforms you may
-    choose to watch a rewarded video ad to restart the current round. Those
+    choose to watch a rewarded video ad to restart a round or, in versions with bomb rewards, receive three bombs. Those
     services are described below.
   </p>
 
@@ -33,7 +33,8 @@
   <ul>
     <li>Game progress: best scores and best rounds per map.</li>
     <li>Settings: music, sound effects, on-screen pad, left/right direction, text size and selected difficulty.</li>
-    <li>The current run, including a round-start snapshot, so you can continue after the app restarts and retry a round after an optional rewarded ad.</li>
+    <li>The current run, including BOMB charges, their earn progress, a round-start snapshot and the optional rewarded retry state, so you can continue after the app restarts.</li>
+    <li>The time you last received bombs for watching an ad, used on this device to enforce a three-minute cooldown.</li>
     <li>For optional Game Center leaderboards: an unsent best-score queue and whether the one-time leaderboard hint was shown.</li>
   </ul>
   <p>
@@ -53,9 +54,13 @@
   <p>
     On iOS, Android and RuStore, the game includes the Yandex Mobile Ads SDK to
     show optional rewarded video ads. On Yandex Games, the game uses the Yandex
-    Games SDK provided by the platform. An ad is shown only after you tap the
-    watch-ad button on the game-over screen; closing it early does not grant a
-    restart. The game does not show banners, app-open ads or ads on launch.
+    Games SDK provided by the platform. From round two onward, you can
+    watch a video to retry a lost round. In versions with bomb rewards, you can
+    also watch a video to get three bombs when you have no charges left.
+    Both options require a network connection and an available ad.
+    The SDK may preload ads during play. A video plays only when you choose
+    to watch it. Closing it early grants no reward. The game does not show
+    banners, app-open ads or ads on launch.
   </p>
   <p>
     To load, display and measure ads, the Yandex SDK may process technical
@@ -111,7 +116,10 @@
     выбранная сложность), текущая партия, включая снимок начала раунда (чтобы
     продолжить после перезапуска и повторить раунд после необязательной
     рекламы), а также очередь неотправленного счёта Game Center и признак
-    показанной подсказки. Эти данные хранятся только локально и удаляются при
+    показанной подсказки. В версиях с бомбами на устройстве также хранятся
+    запас бомб, прогресс накопления зарядов и время последнего получения
+    бомб за просмотр видео для отсчёта трёхминутного перерыва.
+    Эти данные хранятся только локально и удаляются при
     удалении приложения.
   </p>
   <p>
@@ -121,7 +129,11 @@
   <p>
     На iOS, Android и в RuStore используется Yandex Mobile Ads SDK для
     необязательной rewarded-рекламы; на Яндекс Играх — Yandex Games SDK.
-    Реклама показывается только после нажатия кнопки на экране поражения.
+    Со второго раунда после поражения можно посмотреть видео и повторить раунд.
+    В версиях с бомбами за просмотр видео можно получить три бомбы, если
+    заряды закончились. Для обоих вариантов нужны интернет и доступная реклама.
+    SDK может заранее загружать рекламу во время игры. Показ начинается только
+    по вашему выбору. Если закрыть видео раньше времени, награды не будет.
     Для загрузки, показа и измерения рекламы Яндекс может обрабатывать
     технические данные устройства и соединения, IP-адрес, рекламные
     идентификаторы и события взаимодействия с рекламой по своей политике
